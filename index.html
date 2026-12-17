@@ -23,7 +23,8 @@ input,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;
 button{border:0;border-radius:10px;padding:14px;font-size:16px;font-weight:bold;cursor:pointer}
 .primary{background:#2563eb;color:white;width:100%;margin-top:16px}
 .secondary{background:#e5e7eb;color:#111827;width:100%;margin-top:10px}
-#preview{width:100%;max-height:300px;object-fit:contain;margin-top:12px;border-radius:10px;display:none}
+.previews{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.previews img{width:100%;height:110px;object-fit:contain;background:#f8fafc;border-radius:8px;border:1px solid #cbd5e1}}
 #result{white-space:pre-wrap;background:#f8fafc;border:1px solid #cbd5e1;padding:14px;border-radius:10px;min-height:100px;font-size:14px;line-height:1.5}
 small{color:#64748b}
 </style>
@@ -36,8 +37,8 @@ small{color:#64748b}
 <main>
 <div class="card">
 <h2>1. Muat naik gambar produk</h2>
-<input type="file" id="photo" accept="image/*">
-<img id="preview" alt="Pratonton gambar produk">
+<input type="file" id="photo" accept="image/*" multiple>
+<div id="previews" class="previews"></div>
 <small>Gambar akan digunakan sebagai rujukan visual. FG AI tidak menganalisis gambar secara automatik.</small>
 </div>
 
@@ -69,56 +70,109 @@ small{color:#64748b}
 </div>
 </main>
 
+
 <script>
-const photo=document.getElementById('photo');
-photo.addEventListener('change',function(){
- const file=this.files[0];
- if(file){
-  const preview=document.getElementById('preview');
-  preview.src=URL.createObjectURL(file);
-  preview.style.display='block';
- }
+const photo = document.getElementById('photo');
+const previews = document.getElementById('previews');
+
+photo.addEventListener('change', function () {
+  previews.innerHTML = '';
+
+  const files = Array.from(this.files);
+
+  if (files.length > 10) {
+    alert('Maksimum 10 gambar sahaja. Sila pilih semula.');
+    this.value = '';
+    return;
+  }
+
+  files.forEach(function(file, index) {
+    if (!file.type.startsWith('image/')) return;
+
+    const img = document.createElement('img');
+    img.src = URL.createObjectURL(file);
+    img.alt = 'Gambar produk ' + (index + 1);
+    previews.appendChild(img);
+  });
+
+  if (files.length > 0) {
+    const count = document.createElement('p');
+    count.textContent = files.length + ' gambar dipilih';
+    count.style.gridColumn = '1 / -1';
+    previews.appendChild(count);
+  }
 });
 
-function generate(){
- const selected=[...document.querySelectorAll('input[name="type"]:checked')].map(x=>x.value);
- if(!selected.length){alert('Sila pilih sekurang-kurangnya satu jenis video.');return;}
- if(!photo.files.length){alert('Sila muat naik gambar produk dahulu.');return;}
+function generate() {
+  const selected = [
+    ...document.querySelectorAll('input[name="type"]:checked')
+  ].map(x => x.value);
 
- const duration=document.getElementById('duration').value;
- const platform=document.getElementById('platform').value;
- const names={
- A:'MASALAH PELANGGAN: Mulakan dengan situasi masalah harian yang relevan. Tunjukkan bagaimana produk dalam gambar boleh diperkenalkan sebagai pilihan penyelesaian. Jangan menjanjikan hasil yang tidak disahkan.',
- B:'DEMONSTRASI PRODUK: Paparkan produk dengan jelas. Tunjukkan cara penggunaan hanya jika dapat disahkan daripada gambar atau arahan yang diberikan. Jangan reka fungsi atau spesifikasi.',
- C:'HARD SELLING: Hasilkan iklan yang menarik dengan hook kuat, kelebihan yang benar-benar kelihatan, ajakan membeli dan CTA yang jelas. Jangan cipta diskaun, harga atau tuntutan palsu.'
- };
- let output='FG AI — AFFILIATE VIDEO PROMPT\n';
- output+='Durasi: '+duration+'\nPlatform: '+platform+'\nFormat: Vertical 9:16, 1080p\n\n';
- output+='ARAHAN UTAMA:\n';
- output+='Gunakan gambar produk yang dimuat naik sebagai rujukan visual utama. Kekalkan rupa, warna, bentuk, logo dan identiti produk. Jangan mereka fakta, bahan, fungsi, harga atau dakwaan produk.\n\n';
- selected.forEach((type,i)=>{
-  output+='============================\n';
-  output+='VIDEO '+type+'\n';
-  output+=names[type]+'\n\n';
-  output+='Sediakan video komersial sinematik dengan hook menarik, storyboard mengikut durasi, susunan babak, arahan kamera, pencahayaan, pergerakan dan paparan produk yang jelas.\n';
-  output+='Visual instructions: English.\n';
-  output+='Voice-over: Bahasa Melayu Malaysia yang semula jadi, jelas dan meyakinkan.\n';
-  output+='Akhiri dengan CTA yang sesuai untuk '+platform+'.\n';
-  output+='Negative prompt: distorted product, changed logo, wrong product colour, extra objects covering product, unreadable text, fake claims, unrealistic product features, blurry image, watermark.\n\n';
- });
- output+='NOTA: Gambar produk perlu dimasukkan sekali lagi ke NexaBot Ingredients to Video sebagai rujukan visual.';
- document.getElementById('result').textContent=output;
+  if (!selected.length) {
+    alert('Sila pilih sekurang-kurangnya satu jenis video.');
+    return;
+  }
+
+  if (!photo.files.length) {
+    alert('Sila muat naik gambar produk dahulu.');
+    return;
+  }
+
+  const files = Array.from(photo.files);
+
+  if (files.length > 10) {
+    alert('Maksimum 10 gambar sahaja.');
+    return;
+  }
+
+  const duration = document.getElementById('duration').value;
+  const platform = document.getElementById('platform').value;
+
+  const names = {
+    A: 'MASALAH PELANGGAN: Mulakan dengan situasi masalah harian yang relevan. Tunjukkan bagaimana produk boleh diperkenalkan sebagai pilihan penyelesaian. Jangan menjanjikan hasil yang tidak disahkan.',
+    B: 'DEMONSTRASI PRODUK: Paparkan produk dengan jelas dari sudut yang berbeza. Gunakan hanya ciri dan cara penggunaan yang dapat disahkan daripada gambar.',
+    C: 'HARD SELLING: Hasilkan iklan yang menarik dengan hook kuat, kelebihan yang benar-benar kelihatan, ajakan membeli dan CTA yang jelas. Jangan cipta diskaun, harga atau tuntutan palsu.'
+  };
+
+  let output = 'FG AI — AFFILIATE VIDEO PROMPT\n';
+  output += 'Jumlah gambar rujukan: ' + files.length + '\n';
+  output += 'Durasi: ' + duration + '\n';
+  output += 'Platform: ' + platform + '\n';
+  output += 'Format: Vertical 9:16, 1080p\n\n';
+
+  output += 'ARAHAN PENTING UNTUK SEMUA GAMBAR:\n';
+  output += 'Gunakan KESEMUA ' + files.length + ' gambar produk yang diberikan sebagai rujukan visual bersama. Teliti setiap gambar dan bandingkan sudut pandangan, rupa, warna, bentuk, logo, label, pembungkusan dan ciri yang benar-benar kelihatan. Gabungkan maklumat visual yang konsisten. Kekalkan identiti produk yang sama dalam setiap babak. Jangan abaikan mana-mana gambar. Jangan mereka fakta, bahan, fungsi, harga, spesifikasi atau dakwaan yang tidak dapat disahkan.\n\n';
+
+  output += 'ARAHAN VIDEO:\n';
+  output += 'Hasilkan video komersial sinematik dengan hook menarik, storyboard mengikut durasi, susunan babak, arahan kamera, pencahayaan, pergerakan dan paparan produk yang jelas.\n';
+  output += 'Visual instructions: English.\n';
+  output += 'Voice-over: Bahasa Melayu Malaysia yang semula jadi, jelas dan meyakinkan.\n\n';
+
+  selected.forEach(function(type) {
+    output += '============================\n';
+    output += 'VIDEO ' + type + '\n';
+    output += names[type] + '\n\n';
+  });
+
+  output += 'CTA: Akhiri dengan ajakan tindakan yang sesuai untuk ' + platform + '.\n\n';
+  output += 'NEGATIVE PROMPT:\n';
+  output += 'Distorted product, changed logo, wrong product colour, inconsistent packaging, invented features, fake claims, blurry images, watermark, unreadable text.\n\n';
+  output += 'PENTING: Muat naik KESEMUA ' + files.length + ' gambar yang sama ke NexaBot Ingredients to Video bersama prompt ini. FG AI tidak menghantar gambar secara automatik kepada NexaBot.';
+
+  document.getElementById('result').textContent = output;
 }
 
-async function copyPrompt(){
- const text=document.getElementById('result').textContent;
- try{
-  await navigator.clipboard.writeText(text);
-  alert('Prompt berjaya disalin!');
- }catch(e){
-  alert('Sila tekan lama pada teks prompt dan pilih Copy.');
- }
+async function copyPrompt() {
+  const text = document.getElementById('result').textContent;
+
+  try {
+    await navigator.clipboard.writeText(text);
+    alert('Prompt berjaya disalin!');
+  } catch (e) {
+    alert('Sila tekan lama pada teks prompt dan pilih Copy.');
+  }
 }
 </script>
+
 </body>
 </html>
