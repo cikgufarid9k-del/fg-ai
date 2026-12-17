@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>FG AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f4f6;color:#172033;font-family:Arial,sans-serif}
+header{background:#111827;color:white;padding:25px 18px}
+header h1{margin:0;font-size:30px}
+header p{margin:8px 0 0;color:#d1d5db}
+main{max-width:650px;margin:auto;padding:18px}
+.card{background:white;padding:18px;border-radius:16px;margin-bottom:16px;box-shadow:0 2px 8px #0000000d}
+h2{font-size:18px;margin:0 0 14px}
+label{display:block;font-weight:bold;margin:12px 0 7px}
+input,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;background:white}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.choice{border:1px solid #cbd5e1;border-radius:10px;padding:13px 5px;text-align:center}
+.choice input{width:auto}
+button{border:0;border-radius:10px;padding:14px;font-size:16px;font-weight:bold;cursor:pointer}
+.primary{background:#2563eb;color:white;width:100%;margin-top:16px}
+.secondary{background:#e5e7eb;color:#111827;width:100%;margin-top:10px}
+#preview{width:100%;max-height:300px;object-fit:contain;margin-top:12px;border-radius:10px;display:none}
+#result{white-space:pre-wrap;background:#f8fafc;border:1px solid #cbd5e1;padding:14px;border-radius:10px;min-height:100px;font-size:14px;line-height:1.5}
+small{color:#64748b}
+</style>
+</head>
+<body>
+<header>
+<h1>FG AI</h1>
+<p>Affiliate Video Prompt Generator</p>
+</header>
+<main>
+<div class="card">
+<h2>1. Muat naik gambar produk</h2>
+<input type="file" id="photo" accept="image/*">
+<img id="preview" alt="Pratonton gambar produk">
+<small>Gambar akan digunakan sebagai rujukan visual. FG AI tidak menganalisis gambar secara automatik.</small>
+</div>
+
+<div class="card">
+<h2>2. Pilih jenis video</h2>
+<div class="choices">
+<label class="choice"><input type="checkbox" name="type" value="A" checked><br>A<br><small>Masalah pelanggan</small></label>
+<label class="choice"><input type="checkbox" name="type" value="B"><br>B<br><small>Demonstrasi</small></label>
+<label class="choice"><input type="checkbox" name="type" value="C"><br>C<br><small>Hard selling</small></label>
+</div>
+<label>Durasi video</label>
+<select id="duration">
+<option value="15 saat">15 saat</option>
+<option value="30 saat">30 saat</option>
+</select>
+<label>Platform</label>
+<select id="platform">
+<option>Shopee Video</option>
+<option>TikTok</option>
+<option>Shopee Video dan TikTok</option>
+</select>
+<button class="primary" onclick="generate()">JANA PROMPT FG AI</button>
+</div>
+
+<div class="card">
+<h2>3. Hasil prompt anda</h2>
+<div id="result">Pilih jenis video dan tekan JANA PROMPT FG AI.</div>
+<button class="secondary" onclick="copyPrompt()">SALIN PROMPT</button>
+</div>
+</main>
+
+<script>
+const photo=document.getElementById('photo');
+photo.addEventListener('change',function(){
+ const file=this.files[0];
+ if(file){
+  const preview=document.getElementById('preview');
+  preview.src=URL.createObjectURL(file);
+  preview.style.display='block';
+ }
+});
+
+function generate(){
+ const selected=[...document.querySelectorAll('input[name="type"]:checked')].map(x=>x.value);
+ if(!selected.length){alert('Sila pilih sekurang-kurangnya satu jenis video.');return;}
+ if(!photo.files.length){alert('Sila muat naik gambar produk dahulu.');return;}
+
+ const duration=document.getElementById('duration').value;
+ const platform=document.getElementById('platform').value;
+ const names={
+ A:'MASALAH PELANGGAN: Mulakan dengan situasi masalah harian yang relevan. Tunjukkan bagaimana produk dalam gambar boleh diperkenalkan sebagai pilihan penyelesaian. Jangan menjanjikan hasil yang tidak disahkan.',
+ B:'DEMONSTRASI PRODUK: Paparkan produk dengan jelas. Tunjukkan cara penggunaan hanya jika dapat disahkan daripada gambar atau arahan yang diberikan. Jangan reka fungsi atau spesifikasi.',
+ C:'HARD SELLING: Hasilkan iklan yang menarik dengan hook kuat, kelebihan yang benar-benar kelihatan, ajakan membeli dan CTA yang jelas. Jangan cipta diskaun, harga atau tuntutan palsu.'
+ };
+ let output='FG AI — AFFILIATE VIDEO PROMPT\n';
+ output+='Durasi: '+duration+'\nPlatform: '+platform+'\nFormat: Vertical 9:16, 1080p\n\n';
+ output+='ARAHAN UTAMA:\n';
+ output+='Gunakan gambar produk yang dimuat naik sebagai rujukan visual utama. Kekalkan rupa, warna, bentuk, logo dan identiti produk. Jangan mereka fakta, bahan, fungsi, harga atau dakwaan produk.\n\n';
+ selected.forEach((type,i)=>{
+  output+='============================\n';
+  output+='VIDEO '+type+'\n';
+  output+=names[type]+'\n\n';
+  output+='Sediakan video komersial sinematik dengan hook menarik, storyboard mengikut durasi, susunan babak, arahan kamera, pencahayaan, pergerakan dan paparan produk yang jelas.\n';
+  output+='Visual instructions: English.\n';
+  output+='Voice-over: Bahasa Melayu Malaysia yang semula jadi, jelas dan meyakinkan.\n';
+  output+='Akhiri dengan CTA yang sesuai untuk '+platform+'.\n';
+  output+='Negative prompt: distorted product, changed logo, wrong product colour, extra objects covering product, unreadable text, fake claims, unrealistic product features, blurry image, watermark.\n\n';
+ });
+ output+='NOTA: Gambar produk perlu dimasukkan sekali lagi ke NexaBot Ingredients to Video sebagai rujukan visual.';
+ document.getElementById('result').textContent=output;
+}
+
+async function copyPrompt(){
+ const text=document.getElementById('result').textContent;
+ try{
+  await navigator.clipboard.writeText(text);
+  alert('Prompt berjaya disalin!');
+ }catch(e){
+  alert('Sila tekan lama pada teks prompt dan pilih Copy.');
+ }
+}
+</script>
+</body>
+</html>
