@@ -238,6 +238,58 @@ Adapt the creative approach to the platform.
 
 output += salesPrompts[outputLevel];
 
+if (duration === '30 saat') {
+  output += `
+
+================================
+30-SECOND VIDEO: TWO PARTS
+================================
+
+IMPORTANT:
+Generate TWO SEPARATE 15-SECOND VIDEOS.
+Both parts must use the same reference images.
+
+PART 1 — FIRST 15 SECONDS
+
+SCENE 1 (0-3s):
+Powerful attention hook.
+
+SCENE 2 (3-7s):
+Introduce the product and create desire.
+
+SCENE 3 (7-11s):
+Show genuine product benefits.
+
+SCENE 4 (11-15s):
+End with an attractive product shot.
+Create a smooth transition into Part 2.
+Do not close the sale yet.
+
+PART 2 — NEXT 15 SECONDS
+
+SCENE 1 (0-3s):
+Continue naturally from Part 1.
+
+SCENE 2 (3-7s):
+Demonstrate the product and its actual features.
+
+SCENE 3 (7-11s):
+Build customer confidence and desire.
+
+SCENE 4 (11-15s):
+Show the product hero shot and finish
+with a strong purchase CTA.
+
+CONTINUITY LOCK:
+Maintain exactly the same product identity,
+colors, design, packaging and appearance.
+Keep visual style consistent between both parts.
+
+PART 1 + PART 2 = 30 SECONDS TOTAL.
+
+`;
+}
+
   selected.forEach(function(type) {
     output += '============================\n';
     output += 'VIDEO ' + type + '\n';
