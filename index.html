@@ -15,7 +15,11 @@ header p{margin:9px 0 0;color:#cbd5e1;font-size:13px}main{padding:17px 14px 38px
 .card{background:var(--card);padding:18px;border:1px solid #e9eef6;border-radius:19px;margin-bottom:15px;box-shadow:var(--shadow)}
 .section-title{display:flex;align-items:center;gap:10px;margin:0 0 15px;font-size:17px}.step{width:28px;height:28px;border-radius:9px;background:#eaf0ff;color:var(--blue);display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
 .hint{color:var(--muted);font-size:12px;line-height:1.5;margin:9px 0 0}
-input[type=file],select{width:100%;padding:13px;border:1px solid #d7dfeb;border-radius:12px;background:#fff;color:var(--ink);font-size:15px}
+input[type=file],select,textarea{width:100%;padding:13px;border:1px solid #d7dfeb;border-radius:12px;background:#fff;color:var(--ink);font-size:15px;font-family:inherit}
+textarea{resize:vertical;line-height:1.45}
+.strategy-panel{margin-top:17px;padding:14px;border:1px solid #dce5f5;border-radius:14px;background:#f8faff}
+.strategy-panel[hidden]{display:none}
+
 .choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.choice{display:block;border:1px solid var(--line);border-radius:13px;padding:12px 7px;text-align:center;min-height:100px;background:#fff}
 .choice:has(input:checked){border:2px solid var(--blue);background:#f3f6ff;padding:11px 6px}.choice input{accent-color:var(--blue);width:18px;height:18px}
 .choice strong{display:block;margin:5px 0 3px;font-size:14px}.choice small{color:var(--muted);font-size:11px;line-height:1.35}
@@ -52,6 +56,39 @@ input[type=file],select{width:100%;padding:13px;border:1px solid #d7dfeb;border-
 <label class="choice"><input type="checkbox" name="type" value="B"><strong>B · Demo</strong><small>Demonstrasi produk</small></label>
 <label class="choice"><input type="checkbox" name="type" value="C"><strong>C · Jualan</strong><small>Hook dan ajakan membeli</small></label>
 </div>
+
+<section class="strategy-panel" aria-labelledby="conversionTitle">
+<h3 class="field-label" id="conversionTitle">SMART CONVERSION ENGINE</h3>
+<label class="field-label" for="marketingMode">Mod pemasaran</label>
+<select id="marketingMode">
+<option value="auto" selected>SMART AUTO · FG AI cadangkan strategi</option>
+<option value="manual">MANUAL · Saya pilih sendiri</option>
+</select>
+<div id="manualMarketing" hidden>
+<label class="field-label" for="funnelStage">Peringkat pemasaran</label>
+<select id="funnelStage">
+<option value="awareness">Awareness · Tarik perhatian</option>
+<option value="consideration">Consideration · Bina keyakinan</option>
+<option value="conversion" selected>Conversion · Dorong pembelian</option>
+</select>
+<label class="field-label" for="tuoFlow">Formula T.U.O (untuk Conversion)</label>
+<select id="tuoFlow">
+<option value="auto">Smart Auto · Pilih susunan sesuai</option>
+<option value="tuo">T → U → O · Testimoni, Urgency, Offer</option>
+<option value="uot">U → O → T · Urgency, Offer, Testimoni</option>
+<option value="otu">O → T → U · Offer, Testimoni, Urgency</option>
+</select>
+</div>
+<label class="field-label" for="productNotes">Maklumat produk (pilihan)</label>
+<textarea id="productNotes" rows="2" placeholder="Contoh: kegunaan produk, ciri yang kelihatan, pelanggan sasaran..."></textarea>
+<label class="field-label" for="proofNotes">Bukti / testimoni sebenar (pilihan)</label>
+<textarea id="proofNotes" rows="2" placeholder="Masukkan ulasan pelanggan sebenar atau bukti yang boleh digunakan."></textarea>
+<label class="field-label" for="offerNotes">Tawaran / stok / tarikh sebenar (pilihan)</label>
+<textarea id="offerNotes" rows="2" placeholder="Contoh: harga promosi sebenar, stok yang disahkan atau tarikh tamat."></textarea>
+<p class="hint">Smart Auto menggunakan maklumat yang anda masukkan. FG AI versi ini belum menganalisis kandungan gambar secara automatik. Jangan masukkan dakwaan, testimoni atau urgensi yang belum disahkan.</p>
+<div id="strategyRecommendation" class="hint" aria-live="polite">Cadangan strategi akan dipaparkan selepas anda menjana prompt.</div>
+</section>
+
 <div class="two-col">
 <div><label class="field-label" for="duration">Durasi video</label><select id="duration"><option value="15 saat">15 saat · 1 bahagian</option><option value="30 saat">30 saat · 2 bahagian</option></select></div>
 <div><label class="field-label" for="platform">Platform</label><select id="platform"><option>Shopee Video</option><option>TikTok</option><option>Facebook Reels</option><option>Instagram Reels</option><option>Semua platform</option></select></div>
@@ -60,6 +97,7 @@ input[type=file],select{width:100%;padding:13px;border:1px solid #d7dfeb;border-
 <select id="outputLevel"><option value="compact">COMPACT · Ringkas</option><option value="standard" selected>STANDARD · Seimbang</option><option value="premium">PREMIUM · Terperinci</option></select>
 <p class="hint">COMPACT untuk prompt pendek, STANDARD untuk kegunaan biasa, PREMIUM untuk arahan visual lebih terperinci.</p>
 <button class="primary" id="generateBtn" type="button">✦ JANA PROMPT FG AI</button>
+<button class="secondary" id="campaignBtn" type="button">✦ GENERATE 5 VIDEO CAMPAIGN</button>
 </section>
 <section class="card">
 <h2 class="section-title"><span class="step">03</span> Hasil prompt anda</h2>
@@ -105,18 +143,113 @@ function dialogueInstructions(duration,part){
     'Include a hook, product benefit and clear purchase call-to-action within 15 seconds.\n');
 }
 
-function buildPrompt(files,selected,duration,platform,level,part){
+function getMarketingPlan(){
+ const mode=document.getElementById('marketingMode').value;
+ const notes=document.getElementById('productNotes').value.trim();
+ const proof=document.getElementById('proofNotes').value.trim();
+ const offer=document.getElementById('offerNotes').value.trim();
+ let stage='conversion', flow='tuo', reason='';
+ if(mode==='manual'){
+   stage=document.getElementById('funnelStage').value;
+   flow=document.getElementById('tuoFlow').value;
+   reason='Strategi dipilih secara manual oleh pengguna.';
+ }else{
+   // Heuristic recommendations use only information supplied by the user,
+   // never image recognition or invented product facts.
+   if(offer && proof){stage='conversion';flow='otu';reason='Maklumat tawaran dan bukti sebenar tersedia: mulakan dengan tawaran, kukuhkan dengan bukti, kemudian urgensi yang sah.';}
+   else if(offer){stage='conversion';flow='uot';reason='Maklumat tawaran tersedia: tonjolkan tawaran yang disahkan dan gunakan urgensi hanya jika benar.';}
+   else if(proof){stage='consideration';flow='tuo';reason='Bukti atau testimoni tersedia: utamakan pertimbangan dan bina keyakinan.';}
+   else if(notes){stage='awareness';flow='tuo';reason='Maklumat produk asas tersedia: mulakan dengan menarik perhatian dan memperkenalkan manfaat yang disahkan.';}
+   else{stage='awareness';flow='tuo';reason='Maklumat produk masih terhad: mulakan dengan awareness dan elakkan dakwaan atau tawaran yang tidak disahkan.';}
+ }
+ const flowNames={tuo:'T → U → O (Testimoni → Urgency → Offer)',uot:'U → O → T (Urgency → Offer → Testimoni)',otu:'O → T → U (Offer → Testimoni → Urgency)'};
+ const stageNames={awareness:'AWARENESS — tarik perhatian dan kenalkan produk',consideration:'CONSIDERATION — jawab keraguan dan bina keyakinan',conversion:'CONVERSION — bantu penonton membuat keputusan pembelian'};
+ return {mode,stage,flow,notes,proof,offer,reason,stageName:stageNames[stage],flowName:flowNames[flow]};
+}
+function marketingInstructions(plan){
+ let text='MARKETING FUNNEL: '+plan.stageName+'.\n';
+ text+='STRATEGY MODE: '+(plan.mode==='auto'?'SMART AUTO':'MANUAL')+'. '+plan.reason+'\n';
+ if(plan.notes)text+='USER-SUPPLIED PRODUCT INFORMATION: '+plan.notes+'\n';
+ if(plan.proof)text+='AUTHENTIC CUSTOMER PROOF PROVIDED: '+plan.proof+'. Use only as supplied; do not embellish or fabricate testimonials, ratings or screenshots.\n';
+ if(plan.offer)text+='REAL OFFER / STOCK / DEADLINE PROVIDED: '+plan.offer+'. State only these confirmed details; never invent scarcity, price reductions or deadlines.\n';
+ if(plan.stage==='awareness'){
+   text+='AWARENESS CONTENT: Lead with a relatable situation or curiosity hook. Introduce the product clearly and explain one relevant, verified use or benefit. Avoid hard-selling too early.\n';
+ }else if(plan.stage==='consideration'){
+   text+='CONSIDERATION CONTENT: Address a likely customer question, show a real product detail or demonstration, explain a supported benefit and reduce uncertainty. Use supplied proof only when available.\n';
+ }else{
+   text+='CONVERSION CONTENT: Build desire, present genuine value and end with a clear purchase CTA. Use the selected T.U.O sequence: '+plan.flowName+'.\n';
+   text+='T.U.O RULES: Testimoni means authentic customer evidence only; Urgency means a real stock limit or deadline only; Offer means a confirmed price, bundle or promotion only. If any element is unavailable, omit it or replace it with a truthful product benefit. Never fabricate proof, scarcity or offers.\n';
+ }
+ return text;
+}
+function buildPrompt(files,selected,duration,platform,level,part,plan){
  let p='FG AI — UNIVERSAL PRODUCT VIDEO AD\nReference images: '+files.length+'\nTotal requested duration: '+duration+'\nPlatform: '+platform+'\nFormat: Vertical 9:16, 1080p\nUse all uploaded images as visual references. Compare views and preserve consistent details. Do not invent specifications, materials, prices, functions or claims.\n\n';
  p+='SELECTED SELLING APPROACH:\n'+selected.map(x=>strategyNames[x]).join('\n')+'\n\n';
+ p+=marketingInstructions(plan)+'\n';
  p+=identityLock()+'\n\n'+levelInstructions(level)+'\n';
  if(duration==='30 saat'){p+=scenes15(part)+'\nCONTINUITY: This is Part '+part+' of a two-part 30-second advertisement. '+(part===1?'Create an ending that connects smoothly to Part 2.':'Continue the same product identity and visual direction from Part 1. Use the same reference images.');}
  else p+='15-SECOND VIDEO STORYBOARD\nSCENE 1 (0-3s): Strong attention hook.\nSCENE 2 (3-7s): Show the product and its strongest genuine benefit.\nSCENE 3 (7-11s): Demonstrate a real feature or practical use.\nSCENE 4 (11-15s): Product hero shot and clear purchase CTA.\n';
  p+='\n'+dialogueInstructions(duration,part)+'\n';
- p+='\nNEGATIVE: No distorted product, changed logo, wrong colors, inconsistent packaging, invented features, fake claims, fake urgency, unreadable labels or unnecessary effects.\n';
+ p+='\nNEGATIVE: No distorted product, changed logo, wrong colors, inconsistent packaging, invented features, fake claims, fake testimonials, fake urgency, unreadable labels or unnecessary effects.\n';
  p+='MARKETING EXTRAS: Suggest a truthful caption and relevant product keywords/hashtags based only on visible or supplied details.\n';
  p+='\nIMPORTANT: Upload the same '+files.length+' reference image(s) to NexaBot for this prompt. FG AI does not send images to NexaBot automatically.';
  return p;
 }
+
+function getFiveCampaignPlans(){
+ const base=getMarketingPlan();
+ const common={mode:base.mode,notes:base.notes,proof:base.proof,offer:base.offer};
+ return [
+  {...common,stage:'awareness',flow:'tuo',reason:'Smart Rotation 1/5: tarik perhatian dan kenalkan produk.'},
+  {...common,stage:'consideration',flow:'tuo',reason:'Smart Rotation 2/5: jawab keraguan dan bina keyakinan.'},
+  {...common,stage:'conversion',flow:'tuo',reason:'Smart Rotation 3/5: susunan Testimoni → Urgency → Offer.'},
+  {...common,stage:'conversion',flow:'uot',reason:'Smart Rotation 4/5: susunan Urgency → Offer → Testimoni.'},
+  {...common,stage:'conversion',flow:'otu',reason:'Smart Rotation 5/5: susunan Offer → Testimoni → Urgency.'}
+ ];
+}
+function generateFiveCampaign(){
+ const selected=Array.from(document.querySelectorAll('input[name="type"]:checked')).map(x=>x.value);
+ if(!selected.length){alert('Sila pilih sekurang-kurangnya satu strategi video.');return;}
+ const files=Array.from(photo.files||[]);
+ if(!files.length){alert('Sila muat naik gambar produk dahulu.');return;}
+ if(files.length>10){alert('Maksimum 10 gambar sahaja.');return;}
+ const duration=document.getElementById('duration').value;
+ const platform=document.getElementById('platform').value;
+ const level=document.getElementById('outputLevel').value;
+ const plans=getFiveCampaignPlans();
+ const names=['VIDEO 1 — AWARENESS','VIDEO 2 — CONSIDERATION','VIDEO 3 — CONVERSION T → U → O','VIDEO 4 — CONVERSION U → O → T','VIDEO 5 — CONVERSION O → T → U'];
+ generatedPrompts=[];result.innerHTML='';
+ plans.forEach(function(plan,i){
+   const section=document.createElement('div');
+   section.className='campaign-section';
+   section.style.cssText='margin-top:16px;padding-top:12px;border-top:1px solid var(--line)';
+   const heading=document.createElement('h3');
+   heading.textContent=names[i];
+   heading.style.cssText='font-size:15px;margin:4px 0 8px';
+   const desc=document.createElement('p');
+   desc.className='hint';
+   desc.textContent=plan.reason;
+   section.appendChild(heading);section.appendChild(desc);result.appendChild(section);
+   if(duration==='30 saat'){
+     const p1=buildPrompt(files,selected,duration,platform,level,1,plan);
+     const p2=buildPrompt(files,selected,duration,platform,level,2,plan);
+     const idx1=generatedPrompts.push(p1)-1;
+     const idx2=generatedPrompts.push(p2)-1;
+     renderOutput(names[i]+' · PART 1 (0–15s)',p1,idx1,level);
+     renderOutput(names[i]+' · PART 2 (15–30s)',p2,idx2,level);
+   }else{
+     const p=buildPrompt(files,selected,duration,platform,level,1,plan);
+     const idx=generatedPrompts.push(p)-1;
+     renderOutput(names[i]+' · 15 saat',p,idx,level);
+   }
+ });
+ const note=document.createElement('p');
+ note.className='note';
+ note.textContent='Smart Rotation menghasilkan lima pendekatan berbeza. Gunakan hanya testimoni, tawaran, harga, stok dan tarikh yang benar-benar disahkan. Muat naik gambar rujukan yang sama ke NexaBot untuk setiap prompt.';
+ result.appendChild(note);
+ result.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
 function renderOutput(title,prompt,index,level){
  const card=document.createElement('div');card.className='output-card';const head=document.createElement('div');head.className='output-head';
  const strong=document.createElement('strong');strong.textContent=title;const pill=document.createElement('span');pill.className='pill';pill.textContent=level.toUpperCase();
@@ -130,11 +263,14 @@ function generate(){
  const files=Array.from(photo.files||[]);if(!files.length){alert('Sila muat naik gambar produk dahulu.');return;}
  if(files.length>10){alert('Maksimum 10 gambar sahaja.');return;}
  const duration=document.getElementById('duration').value,platform=document.getElementById('platform').value,level=document.getElementById('outputLevel').value;
+ const plan=getMarketingPlan();
+ const recommendation=document.getElementById('strategyRecommendation');
+ recommendation.textContent='Strategi: '+plan.stageName+'. '+(plan.stage==='conversion'?'Flow: '+plan.flowName+'. ':'')+plan.reason;
  generatedPrompts=[];result.innerHTML='';
  if(duration==='30 saat'){
-  const p1=buildPrompt(files,selected,duration,platform,level,1),p2=buildPrompt(files,selected,duration,platform,level,2);
+  const p1=buildPrompt(files,selected,duration,platform,level,1,plan),p2=buildPrompt(files,selected,duration,platform,level,2,plan);
   generatedPrompts.push(p1,p2);renderOutput('Part 1 · 0–15 saat',p1,0,level);renderOutput('Part 2 · 15–30 saat',p2,1,level);
- }else{const p=buildPrompt(files,selected,duration,platform,level,1);generatedPrompts.push(p);renderOutput('Video · 15 saat',p,0,level);}
+ }else{const p=buildPrompt(files,selected,duration,platform,level,1,plan);generatedPrompts.push(p);renderOutput('Video · 15 saat',p,0,level);}
  result.scrollIntoView({behavior:'smooth',block:'start'});
 }
 async function copyPrompt(index){
@@ -142,7 +278,19 @@ async function copyPrompt(index){
  try{await navigator.clipboard.writeText(text);alert('Prompt berjaya disalin!');}
  catch(e){const area=document.createElement('textarea');area.value=text;document.body.appendChild(area);area.select();try{document.execCommand('copy');alert('Prompt berjaya disalin!');}catch(err){alert('Salinan automatik tidak tersedia. Tekan lama pada teks prompt dan pilih Copy.');}area.remove();}
 }
+
+const marketingMode=document.getElementById('marketingMode');
+const manualMarketing=document.getElementById('manualMarketing');
+marketingMode.addEventListener('change',function(){
+ manualMarketing.hidden=this.value!=='manual';
+});
+document.getElementById('funnelStage').addEventListener('change',function(){
+ document.getElementById('tuoFlow').disabled=this.value!=='conversion';
+});
+document.getElementById('tuoFlow').disabled=document.getElementById('funnelStage').value!=='conversion';
+
 document.getElementById('generateBtn').addEventListener('click',generate);
+document.getElementById('campaignBtn').addEventListener('click',generateFiveCampaign);
 </script>
 </body>
 </html>
