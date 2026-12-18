@@ -91,12 +91,27 @@ function scenes15(part){
  if(part===1)return 'PART 1 — FIRST 15 SECONDS\nSCENE 1 (0-3s): Stop-scroll hook. Open with a striking but accurate product view or relatable customer situation.\nSCENE 2 (3-7s): Introduce the product and create interest.\nSCENE 3 (7-11s): Show its strongest genuine visible feature or benefit.\nSCENE 4 (11-15s): End on an attractive product shot that leads into Part 2. Do not give the final purchase CTA yet.\n';
  return 'PART 2 — SECOND 15 SECONDS\nSCENE 1 (0-3s): Continue naturally from Part 1. Keep the same product, setting and visual style.\nSCENE 2 (3-7s): Demonstrate a genuine feature or practical use.\nSCENE 3 (7-11s): Reinforce trust with clear product details and a truthful benefit.\nSCENE 4 (11-15s): Finish with a clear product hero shot and persuasive purchase CTA.\n';
 }
+
+function dialogueInstructions(duration,part){
+ const heading = duration==='30 saat'
+   ? (part===1 ? 'SPOKEN DIALOGUE — PART 1 (0-15s)' : 'SPOKEN DIALOGUE — PART 2 (15-30s)')
+   : 'SPOKEN DIALOGUE — 15 SECONDS';
+ return heading + '\nMANDATORY AUDIO: The finished video MUST contain clearly audible spoken dialogue. Do not create a silent video.\n' +
+   'Write the exact words to be spoken in natural Malaysian Bahasa Melayu. Provide a short spoken line for each scene, timed to fit its 3-4 second slot. Label each line with its timestamp and speaker (NARRATOR or ON-CAMERA SPEAKER).\n' +
+   'Use a natural, lively, persuasive human voice. Dialogue must match the visuals and mention only genuine, supported product benefits. Subtitles and background music do not replace spoken dialogue.\n' +
+   'If a person is visibly speaking, synchronize mouth movements with the spoken words. Otherwise use clear Malay voice-over narration. Keep music and sound effects low so every word is easy to hear.\n' +
+   (duration==='30 saat' && part===2 ? 'Continue the dialogue naturally from Part 1 and deliver the purchase call-to-action in this part.\n' :
+    duration==='30 saat' ? 'Begin with a hook and build interest. Leave the final purchase call-to-action for Part 2.\n' :
+    'Include a hook, product benefit and clear purchase call-to-action within 15 seconds.\n');
+}
+
 function buildPrompt(files,selected,duration,platform,level,part){
  let p='FG AI — UNIVERSAL PRODUCT VIDEO AD\nReference images: '+files.length+'\nTotal requested duration: '+duration+'\nPlatform: '+platform+'\nFormat: Vertical 9:16, 1080p\nUse all uploaded images as visual references. Compare views and preserve consistent details. Do not invent specifications, materials, prices, functions or claims.\n\n';
  p+='SELECTED SELLING APPROACH:\n'+selected.map(x=>strategyNames[x]).join('\n')+'\n\n';
  p+=identityLock()+'\n\n'+levelInstructions(level)+'\n';
  if(duration==='30 saat'){p+=scenes15(part)+'\nCONTINUITY: This is Part '+part+' of a two-part 30-second advertisement. '+(part===1?'Create an ending that connects smoothly to Part 2.':'Continue the same product identity and visual direction from Part 1. Use the same reference images.');}
  else p+='15-SECOND VIDEO STORYBOARD\nSCENE 1 (0-3s): Strong attention hook.\nSCENE 2 (3-7s): Show the product and its strongest genuine benefit.\nSCENE 3 (7-11s): Demonstrate a real feature or practical use.\nSCENE 4 (11-15s): Product hero shot and clear purchase CTA.\n';
+ p+='\n'+dialogueInstructions(duration,part)+'\n';
  p+='\nNEGATIVE: No distorted product, changed logo, wrong colors, inconsistent packaging, invented features, fake claims, fake urgency, unreadable labels or unnecessary effects.\n';
  p+='MARKETING EXTRAS: Suggest a truthful caption and relevant product keywords/hashtags based only on visible or supplied details.\n';
  p+='\nIMPORTANT: Upload the same '+files.length+' reference image(s) to NexaBot for this prompt. FG AI does not send images to NexaBot automatically.';
