@@ -1,328 +1,133 @@
-
 <!DOCTYPE html>
 <html lang="ms">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#111827">
-<title>FG AI</title>
+<meta name="theme-color" content="#101827">
+<title>FG AI — Smart Sales Studio</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f3f4f6;color:#172033;font-family:Arial,sans-serif}
-header{background:#111827;color:white;padding:25px 18px}
-header h1{margin:0;font-size:30px}
-header p{margin:8px 0 0;color:#d1d5db}
-main{max-width:650px;margin:auto;padding:18px}
-.card{background:white;padding:18px;border-radius:16px;margin-bottom:16px;box-shadow:0 2px 8px #0000000d}
-h2{font-size:18px;margin:0 0 14px}
-label{display:block;font-weight:bold;margin:12px 0 7px}
-input,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;background:white}
-.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.choice{border:1px solid #cbd5e1;border-radius:10px;padding:13px 5px;text-align:center}
-.choice input{width:auto}
-button{border:0;border-radius:10px;padding:14px;font-size:16px;font-weight:bold;cursor:pointer}
-.primary{background:#2563eb;color:white;width:100%;margin-top:16px}
-.secondary{background:#e5e7eb;color:#111827;width:100%;margin-top:10px}
-.previews{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.previews img{width:100%;height:110px;object-fit:contain;background:#f8fafc;border-radius:8px;border:1px solid #cbd5e1}}
-#result{white-space:pre-wrap;background:#f8fafc;border:1px solid #cbd5e1;padding:14px;border-radius:10px;min-height:100px;font-size:14px;line-height:1.5}
-small{color:#64748b}
+:root{--bg:#f3f6fb;--card:#fff;--ink:#172033;--muted:#64748b;--blue:#315ee8;--line:#e2e8f0;--soft:#f8faff;--green:#087f5b;--shadow:0 12px 30px rgba(15,23,42,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
+header{background:linear-gradient(135deg,#101827,#1e3a70);color:#fff;padding:25px 18px 28px}
+.header-inner,main{max-width:760px;margin:auto}.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand h1{font-size:29px;letter-spacing:.4px;margin:0;font-weight:850}.tag{font-size:10px;letter-spacing:1px;font-weight:800;background:#123f35;color:#a7f3d0;border:1px solid #24765d;padding:7px 9px;border-radius:999px}
+header p{margin:9px 0 0;color:#cbd5e1;font-size:13px}main{padding:17px 14px 38px}
+.card{background:var(--card);padding:18px;border:1px solid #e9eef6;border-radius:19px;margin-bottom:15px;box-shadow:var(--shadow)}
+.section-title{display:flex;align-items:center;gap:10px;margin:0 0 15px;font-size:17px}.step{width:28px;height:28px;border-radius:9px;background:#eaf0ff;color:var(--blue);display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.hint{color:var(--muted);font-size:12px;line-height:1.5;margin:9px 0 0}
+input[type=file],select{width:100%;padding:13px;border:1px solid #d7dfeb;border-radius:12px;background:#fff;color:var(--ink);font-size:15px}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.choice{display:block;border:1px solid var(--line);border-radius:13px;padding:12px 7px;text-align:center;min-height:100px;background:#fff}
+.choice:has(input:checked){border:2px solid var(--blue);background:#f3f6ff;padding:11px 6px}.choice input{accent-color:var(--blue);width:18px;height:18px}
+.choice strong{display:block;margin:5px 0 3px;font-size:14px}.choice small{color:var(--muted);font-size:11px;line-height:1.35}
+.field-label{display:block;font-weight:750;font-size:13px;margin:15px 0 7px}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.previews{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}.preview{position:relative}
+.preview img{width:100%;height:92px;object-fit:contain;background:var(--soft);border:1px solid var(--line);border-radius:10px}
+.preview span{position:absolute;left:5px;top:5px;background:#172033d9;color:#fff;border-radius:6px;padding:3px 6px;font-size:10px}
+.primary,.secondary,.copy-btn{border:0;border-radius:12px;padding:14px 15px;font-size:14px;font-weight:800;cursor:pointer}
+.primary{background:linear-gradient(135deg,var(--blue),#244bc5);color:#fff;width:100%;margin-top:17px;box-shadow:0 7px 16px #315ee833}
+.secondary{background:#edf1f7;color:#243047;width:100%;margin-top:10px}.copy-btn{background:#eaf0ff;color:#234ac5;width:100%;margin-top:10px}
+.output-empty{padding:17px;background:var(--soft);border:1px dashed #cbd5e1;border-radius:12px;color:var(--muted);font-size:13px;line-height:1.5}
+.output-card{border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:12px;background:#fff}
+.output-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.output-head strong{font-size:14px}
+.pill{font-size:10px;font-weight:800;color:var(--green);background:#e8f7f0;padding:5px 8px;border-radius:999px}
+.prompt-text{white-space:pre-wrap;overflow-wrap:anywhere;background:#f8fafc;border:1px solid var(--line);padding:12px;border-radius:10px;margin:10px 0 0;font-size:12px;line-height:1.55;max-height:340px;overflow:auto;color:#253047}
+.note{background:#fff8e7;border:1px solid #f5dfaa;color:#795515;border-radius:11px;padding:11px;font-size:12px;line-height:1.5;margin-top:12px}
+.footer{text-align:center;color:var(--muted);font-size:11px;padding:4px 10px 20px}
+@media(max-width:420px){main{padding:13px 10px 30px}.card{padding:15px}.previews{grid-template-columns:repeat(3,minmax(0,1fr))}.preview img{height:86px}.choice{min-height:94px}}
 </style>
 </head>
 <body>
-<header>
-<h1>FG AI</h1>
-<p>Affiliate Video Prompt Generator</p>
-</header>
+<header><div class="header-inner"><div class="brand"><h1>FG AI</h1><span class="tag">SMART SALES STUDIO</span></div><p>Universal Product Video Prompt Generator</p></div></header>
 <main>
-<div class="card">
-<h2>1. Muat naik gambar produk</h2>
+<section class="card">
+<h2 class="section-title"><span class="step">01</span> Muat naik gambar produk</h2>
 <input type="file" id="photo" accept="image/*" multiple>
 <div id="previews" class="previews"></div>
-<small>Gambar akan digunakan sebagai rujukan visual. FG AI tidak menganalisis gambar secara automatik.</small>
-</div>
-
-<div class="card">
-<h2>2. Pilih jenis video</h2>
+<p class="hint">Pilih sehingga 10 gambar produk. Muat naik gambar yang sama ke NexaBot sebagai rujukan visual. FG AI tidak menganalisis imej secara automatik.</p>
+</section>
+<section class="card">
+<h2 class="section-title"><span class="step">02</span> Pilih strategi video</h2>
 <div class="choices">
-<label class="choice"><input type="checkbox" name="type" value="A" checked><br>A<br><small>Masalah pelanggan</small></label>
-<label class="choice"><input type="checkbox" name="type" value="B"><br>B<br><small>Demonstrasi</small></label>
-<label class="choice"><input type="checkbox" name="type" value="C"><br>C<br><small>Hard selling</small></label>
+<label class="choice"><input type="checkbox" name="type" value="A" checked><strong>A · Masalah</strong><small>Masalah pelanggan dan penyelesaian</small></label>
+<label class="choice"><input type="checkbox" name="type" value="B"><strong>B · Demo</strong><small>Demonstrasi produk</small></label>
+<label class="choice"><input type="checkbox" name="type" value="C"><strong>C · Jualan</strong><small>Hook dan ajakan membeli</small></label>
 </div>
-<label>Durasi video</label>
-<select id="duration">
-<option value="15 saat">15 saat</option>
-<option value="30 saat">30 saat</option>
-</select>
-<label>Platform</label>
-<select id="platform">
-<option>Shopee Video</option>
-<option>TikTok</option>
-<option>Shopee Video dan TikTok</option>
-</select>
-<button class="primary" onclick="generate()">JANA PROMPT FG AI</button>
+<div class="two-col">
+<div><label class="field-label" for="duration">Durasi video</label><select id="duration"><option value="15 saat">15 saat · 1 bahagian</option><option value="30 saat">30 saat · 2 bahagian</option></select></div>
+<div><label class="field-label" for="platform">Platform</label><select id="platform"><option>Shopee Video</option><option>TikTok</option><option>Facebook Reels</option><option>Instagram Reels</option><option>Semua platform</option></select></div>
 </div>
-
-<div class="card">
-<h2>3. Hasil prompt anda</h2>
-<div id="result">Pilih jenis video dan tekan JANA PROMPT FG AI.</div>
-<button class="secondary" onclick="copyPrompt()">SALIN PROMPT</button>
-</div>
+<label class="field-label" for="outputLevel">Tahap output prompt</label>
+<select id="outputLevel"><option value="compact">COMPACT · Ringkas</option><option value="standard" selected>STANDARD · Seimbang</option><option value="premium">PREMIUM · Terperinci</option></select>
+<p class="hint">COMPACT untuk prompt pendek, STANDARD untuk kegunaan biasa, PREMIUM untuk arahan visual lebih terperinci.</p>
+<button class="primary" id="generateBtn" type="button">✦ JANA PROMPT FG AI</button>
+</section>
+<section class="card">
+<h2 class="section-title"><span class="step">03</span> Hasil prompt anda</h2>
+<div id="result"><div class="output-empty">Muat naik gambar, pilih strategi dan tekan JANA PROMPT FG AI.</div></div>
+<div class="note">Product Identity Lock membantu mengekalkan rupa produk, tetapi hasil akhir masih bergantung pada model video dan gambar rujukan.</div>
+</section>
+<div class="footer">FG AI · Smart Sales Studio</div>
 </main>
-
-
 <script>
-const photo = document.getElementById('photo');
-const previews = document.getElementById('previews');
-
-photo.addEventListener('change', function () {
-  previews.innerHTML = '';
-
-  const files = Array.from(this.files);
-
-  if (files.length > 10) {
-    alert('Maksimum 10 gambar sahaja. Sila pilih semula.');
-    this.value = '';
-    return;
-  }
-
-  files.forEach(function(file, index) {
-    if (!file.type.startsWith('image/')) return;
-
-    const img = document.createElement('img');
-    img.src = URL.createObjectURL(file);
-    img.alt = 'Gambar produk ' + (index + 1);
-    previews.appendChild(img);
-  });
-
-  if (files.length > 0) {
-    const count = document.createElement('p');
-    count.textContent = files.length + ' gambar dipilih';
-    count.style.gridColumn = '1 / -1';
-    previews.appendChild(count);
-  }
+const photo=document.getElementById('photo'),previews=document.getElementById('previews'),result=document.getElementById('result');
+let generatedPrompts=[];
+photo.addEventListener('change',function(){
+ previews.innerHTML='';const files=Array.from(this.files||[]);
+ if(files.length>10){alert('Maksimum 10 gambar sahaja. Sila pilih semula.');this.value='';return;}
+ files.forEach(function(file,index){if(!file.type.startsWith('image/'))return;const wrap=document.createElement('div');wrap.className='preview';const img=document.createElement('img');img.src=URL.createObjectURL(file);img.alt='Gambar produk '+(index+1);const n=document.createElement('span');n.textContent='Gambar '+(index+1);wrap.appendChild(img);wrap.appendChild(n);previews.appendChild(wrap);});
 });
-
-function generate() {
-  const selected = [
-    ...document.querySelectorAll('input[name="type"]:checked')
-  ].map(x => x.value);
-
-  if (!selected.length) {
-    alert('Sila pilih sekurang-kurangnya satu jenis video.');
-    return;
-  }
-
-  if (!photo.files.length) {
-    alert('Sila muat naik gambar produk dahulu.');
-    return;
-  }
-
-  const files = Array.from(photo.files);
-
-  if (files.length > 10) {
-    alert('Maksimum 10 gambar sahaja.');
-    return;
-  }
-
-  const duration = document.getElementById('duration').value;
-  const platform = document.getElementById('platform').value;
-const outputLevel =
-  document.getElementById('outputLevel').value;
-  const names = {
-    A: 'MASALAH PELANGGAN: Mulakan dengan situasi masalah harian yang relevan. Tunjukkan bagaimana produk boleh diperkenalkan sebagai pilihan penyelesaian. Jangan menjanjikan hasil yang tidak disahkan.',
-    B: 'DEMONSTRASI PRODUK: Paparkan produk dengan jelas dari sudut yang berbeza. Gunakan hanya ciri dan cara penggunaan yang dapat disahkan daripada gambar.',
-    C: 'HARD SELLING: Hasilkan iklan yang menarik dengan hook kuat, kelebihan yang benar-benar kelihatan, ajakan membeli dan CTA yang jelas. Jangan cipta diskaun, harga atau tuntutan palsu.'
-  };
-
-  let output = 'FG AI — AFFILIATE VIDEO PROMPT\n';
-  output += 'Jumlah gambar rujukan: ' + files.length + '\n';
-  output += 'Durasi: ' + duration + '\n';
-  output += 'Platform: ' + platform + '\n';
-  output += 'Format: Vertical 9:16, 1080p\n\n';
-
-  output += 'ARAHAN PENTING UNTUK SEMUA GAMBAR:\n';
-  output += 'Gunakan KESEMUA ' + files.length + ' gambar produk yang diberikan sebagai rujukan visual bersama. Teliti setiap gambar dan bandingkan sudut pandangan, rupa, warna, bentuk, logo, label, pembungkusan dan ciri yang benar-benar kelihatan. Gabungkan maklumat visual yang konsisten. Kekalkan identiti produk yang sama dalam setiap babak. Jangan abaikan mana-mana gambar. Jangan mereka fakta, bahan, fungsi, harga, spesifikasi atau dakwaan yang tidak dapat disahkan.\n\n';
-
-  
-
-const salesPrompts = {
-  compact: `
-UNIVERSAL PRODUCT AD:
-Create a persuasive 15-second product advertisement.
-
-SCENE 1 (0-3s): Strong attention hook.
-SCENE 2 (3-7s): Show product and key benefit.
-SCENE 3 (7-11s): Demonstrate genuine features.
-SCENE 4 (11-15s): Product hero shot and purchase CTA.
-
-Adapt selling style to the actual product.
-Use natural Malaysian Malay voice-over.
-Preserve exact product shape, color, logo,
-label, packaging and original design.
-No invented features or misleading claims.
-`,
-  standard: `
-UNIVERSAL HIGH-CONVERSION PRODUCT AD:
-
-Analyze the reference product and choose
-the best selling angle:
-DESIRE, PROBLEM-SOLUTION, DEMONSTRATION,
-LIFESTYLE or OFFER.
-
-SCENE 1 (0-3s): Stop-scroll hook.
-SCENE 2 (3-7s): Create desire through
-the strongest genuine product benefit.
-SCENE 3 (7-11s): Build trust through
-real product details and demonstration.
-SCENE 4 (11-15s): Cinematic hero shot
-with persuasive purchase CTA.
-
-Use natural Malaysian Malay voice-over.
-Use realistic lighting, smooth camera movement
-and attractive commercial visuals.
-
-STRICT PRODUCT IDENTITY LOCK:
-Preserve original shape, proportions, colors,
-logo, labels, packaging and materials.
-Never redesign or replace the product.
-
-No distorted visuals or invented claims.
-Adapt presentation for the selected platform.
-`,
-  premium: `
-PREMIUM UNIVERSAL PRODUCT CAMPAIGN:
-
-Analyze the reference product, its visible
-features, intended use and genuine benefits.
-Identify the most compelling customer desire.
-
-Develop an emotionally engaging sales concept.
-Choose the strongest strategy:
-DESIRE, PROBLEM-SOLUTION, DEMONSTRATION,
-LIFESTYLE or OFFER.
-
-SCENE 1 (0-3s) - ATTENTION:
-Create a powerful visual hook and dramatic
-product reveal.
-
-SCENE 2 (3-7s) - DESIRE:
-Show attractive product details and its
-strongest genuine benefit.
-
-SCENE 3 (7-11s) - TRUST:
-Demonstrate actual features, quality and use.
-
-SCENE 4 (11-15s) - CONVERSION:
-Create a premium product hero shot and
-a compelling purchase CTA.
-
-CINEMATOGRAPHY:
-Professional commercial lighting, realistic
-textures, controlled camera movement,
-macro details and cinematic composition.
-
-VOICE-OVER:
-Natural Malaysian Bahasa Melayu.
-Persuasive, conversational and memorable.
-
-STRICT PRODUCT IDENTITY LOCK:
-Maintain exact original product shape, color,
-proportions, logo, labels, packaging and design.
-No redesign, substitution or invented features.
-
-No misleading claims or fictional promotions.
-Adapt the creative approach to the platform.
-`
+const strategyNames={
+ A:'PROBLEM-SOLUTION: Mulakan dengan masalah pelanggan yang relevan. Tunjukkan bagaimana produk boleh membantu berdasarkan ciri yang benar-benar diketahui.',
+ B:'PRODUCT DEMONSTRATION: Tunjukkan produk dan cara penggunaan yang munasabah. Jangan mereka fungsi yang tidak dapat disahkan.',
+ C:'DIRECT SELLING: Gunakan hook yang kuat, manfaat sebenar dan CTA jelas. Jangan cipta harga, diskaun atau promosi palsu.'
 };
-
-output += salesPrompts[outputLevel];
-
-if (duration === '30 saat') {
-  output += `
-
-================================
-30-SECOND VIDEO: TWO PARTS
-================================
-
-IMPORTANT:
-Generate TWO SEPARATE 15-SECOND VIDEOS.
-Both parts must use the same reference images.
-
-PART 1 — FIRST 15 SECONDS
-
-SCENE 1 (0-3s):
-Powerful attention hook.
-
-SCENE 2 (3-7s):
-Introduce the product and create desire.
-
-SCENE 3 (7-11s):
-Show genuine product benefits.
-
-SCENE 4 (11-15s):
-End with an attractive product shot.
-Create a smooth transition into Part 2.
-Do not close the sale yet.
-
-PART 2 — NEXT 15 SECONDS
-
-SCENE 1 (0-3s):
-Continue naturally from Part 1.
-
-SCENE 2 (3-7s):
-Demonstrate the product and its actual features.
-
-SCENE 3 (7-11s):
-Build customer confidence and desire.
-
-SCENE 4 (11-15s):
-Show the product hero shot and finish
-with a strong purchase CTA.
-
-CONTINUITY LOCK:
-Maintain exactly the same product identity,
-colors, design, packaging and appearance.
-Keep visual style consistent between both parts.
-
-PART 1 + PART 2 = 30 SECONDS TOTAL.
-
-`;
+function identityLock(){return 'STRICT PRODUCT IDENTITY LOCK: Use the uploaded reference images as the source of truth. Preserve the same product shape, proportions, colors, logo, label, packaging, materials and visible design in every shot. Do not redesign, replace, distort or invent product features. If a detail is unclear, do not guess.';}
+function levelInstructions(level){
+ if(level==='compact')return 'STYLE: Realistic product commercial. Natural Malaysian Malay voice-over. Clear hook, genuine benefit and honest CTA. Smooth, controlled camera movement.\n';
+ if(level==='premium')return 'CREATIVE DIRECTION: Build an emotionally engaging sales concept suited to this product and audience. Use professional commercial lighting, realistic textures, controlled camera movement, close-up details and polished transitions. Voice-over: natural, persuasive Malaysian Bahasa Melayu. Keep every claim truthful.\n';
+ return 'CREATIVE DIRECTION: Choose the best angle: desire, problem-solution, demonstration, lifestyle or genuine offer. Use realistic commercial lighting, clear product shots, smooth camera movement and natural Malaysian Malay voice-over. Build attention, desire, trust and action without misleading claims.\n';
 }
-
-  selected.forEach(function(type) {
-    output += '============================\n';
-    output += 'VIDEO ' + type + '\n';
-    output += names[type] + '\n\n';
-  });
-
-  output += 'CTA: Akhiri dengan ajakan tindakan yang sesuai untuk ' + platform + '.\n\n';
-  output += 'NEGATIVE PROMPT:\n';
-  output += 'Distorted product, changed logo, wrong product colour, inconsistent packaging, invented features, fake claims, blurry images, watermark, unreadable text.\n\n';
-  output += 'PENTING: Muat naik KESEMUA ' + files.length + ' gambar yang sama ke NexaBot Ingredients to Video bersama prompt ini. FG AI tidak menghantar gambar secara automatik kepada NexaBot.';
-
-  document.getElementById('result').textContent = output;
+function scenes15(part){
+ if(part===1)return 'PART 1 — FIRST 15 SECONDS\nSCENE 1 (0-3s): Stop-scroll hook. Open with a striking but accurate product view or relatable customer situation.\nSCENE 2 (3-7s): Introduce the product and create interest.\nSCENE 3 (7-11s): Show its strongest genuine visible feature or benefit.\nSCENE 4 (11-15s): End on an attractive product shot that leads into Part 2. Do not give the final purchase CTA yet.\n';
+ return 'PART 2 — SECOND 15 SECONDS\nSCENE 1 (0-3s): Continue naturally from Part 1. Keep the same product, setting and visual style.\nSCENE 2 (3-7s): Demonstrate a genuine feature or practical use.\nSCENE 3 (7-11s): Reinforce trust with clear product details and a truthful benefit.\nSCENE 4 (11-15s): Finish with a clear product hero shot and persuasive purchase CTA.\n';
 }
-
-async function copyPrompt() {
-  const text = document.getElementById('result').textContent;
-
-  try {
-    await navigator.clipboard.writeText(text);
-    alert('Prompt berjaya disalin!');
-  } catch (e) {
-    alert('Sila tekan lama pada teks prompt dan pilih Copy.');
-  }
+function buildPrompt(files,selected,duration,platform,level,part){
+ let p='FG AI — UNIVERSAL PRODUCT VIDEO AD\nReference images: '+files.length+'\nTotal requested duration: '+duration+'\nPlatform: '+platform+'\nFormat: Vertical 9:16, 1080p\nUse all uploaded images as visual references. Compare views and preserve consistent details. Do not invent specifications, materials, prices, functions or claims.\n\n';
+ p+='SELECTED SELLING APPROACH:\n'+selected.map(x=>strategyNames[x]).join('\n')+'\n\n';
+ p+=identityLock()+'\n\n'+levelInstructions(level)+'\n';
+ if(duration==='30 saat'){p+=scenes15(part)+'\nCONTINUITY: This is Part '+part+' of a two-part 30-second advertisement. '+(part===1?'Create an ending that connects smoothly to Part 2.':'Continue the same product identity and visual direction from Part 1. Use the same reference images.');}
+ else p+='15-SECOND VIDEO STORYBOARD\nSCENE 1 (0-3s): Strong attention hook.\nSCENE 2 (3-7s): Show the product and its strongest genuine benefit.\nSCENE 3 (7-11s): Demonstrate a real feature or practical use.\nSCENE 4 (11-15s): Product hero shot and clear purchase CTA.\n';
+ p+='\nNEGATIVE: No distorted product, changed logo, wrong colors, inconsistent packaging, invented features, fake claims, fake urgency, unreadable labels or unnecessary effects.\n';
+ p+='MARKETING EXTRAS: Suggest a truthful caption and relevant product keywords/hashtags based only on visible or supplied details.\n';
+ p+='\nIMPORTANT: Upload the same '+files.length+' reference image(s) to NexaBot for this prompt. FG AI does not send images to NexaBot automatically.';
+ return p;
 }
+function renderOutput(title,prompt,index,level){
+ const card=document.createElement('div');card.className='output-card';const head=document.createElement('div');head.className='output-head';
+ const strong=document.createElement('strong');strong.textContent=title;const pill=document.createElement('span');pill.className='pill';pill.textContent=level.toUpperCase();
+ head.appendChild(strong);head.appendChild(pill);const pre=document.createElement('div');pre.className='prompt-text';pre.textContent=prompt;
+ const btn=document.createElement('button');btn.className='copy-btn';btn.type='button';btn.textContent='▣ SALIN '+title.toUpperCase();btn.addEventListener('click',()=>copyPrompt(index));
+ card.appendChild(head);card.appendChild(pre);card.appendChild(btn);result.appendChild(card);
+}
+function generate(){
+ const selected=Array.from(document.querySelectorAll('input[name="type"]:checked')).map(x=>x.value);
+ if(!selected.length){alert('Sila pilih sekurang-kurangnya satu strategi video.');return;}
+ const files=Array.from(photo.files||[]);if(!files.length){alert('Sila muat naik gambar produk dahulu.');return;}
+ if(files.length>10){alert('Maksimum 10 gambar sahaja.');return;}
+ const duration=document.getElementById('duration').value,platform=document.getElementById('platform').value,level=document.getElementById('outputLevel').value;
+ generatedPrompts=[];result.innerHTML='';
+ if(duration==='30 saat'){
+  const p1=buildPrompt(files,selected,duration,platform,level,1),p2=buildPrompt(files,selected,duration,platform,level,2);
+  generatedPrompts.push(p1,p2);renderOutput('Part 1 · 0–15 saat',p1,0,level);renderOutput('Part 2 · 15–30 saat',p2,1,level);
+ }else{const p=buildPrompt(files,selected,duration,platform,level,1);generatedPrompts.push(p);renderOutput('Video · 15 saat',p,0,level);}
+ result.scrollIntoView({behavior:'smooth',block:'start'});
+}
+async function copyPrompt(index){
+ const text=generatedPrompts[index];if(!text)return;
+ try{await navigator.clipboard.writeText(text);alert('Prompt berjaya disalin!');}
+ catch(e){const area=document.createElement('textarea');area.value=text;document.body.appendChild(area);area.select();try{document.execCommand('copy');alert('Prompt berjaya disalin!');}catch(err){alert('Salinan automatik tidak tersedia. Tekan lama pada teks prompt dan pilih Copy.');}area.remove();}
+}
+document.getElementById('generateBtn').addEventListener('click',generate);
 </script>
-
-<label for="outputLevel">Tahap Output Prompt:</label>
-<select id="outputLevel">
-  <option value="compact">COMPACT - Short Prompt</option>
-  <option value="standard" selected>STANDARD - Balanced Prompt</option>
-  <option value="premium">PREMIUM - Detailed Prompt</option>
-</select>
-
 </body>
 </html>
-
