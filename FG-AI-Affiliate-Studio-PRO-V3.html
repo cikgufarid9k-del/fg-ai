@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101010">
+<title>FG AI Affiliate Studio PRO</title>
+<style>
+:root{--bg:#101010;--panel:#1b1b1b;--field:#242424;--line:#414141;--gold:#e7c575;--gold2:#d6b35e;--txt:#f4f4f4;--muted:#b8b8b8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+.wrap{max-width:760px;margin:auto;padding:14px}.hero,.card{background:var(--panel);border:1px solid #393939;border-radius:22px;padding:19px;margin-bottom:17px;box-shadow:0 8px 24px #0003}
+.eyebrow{font-size:12px;letter-spacing:.5px;color:#aaa}.brand{font-size:29px;line-height:1.2;color:var(--gold);font-weight:850;margin:3px 0 13px}.version{color:#aaa;font-size:13px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.stat{background:#282828;border-radius:13px;text-align:center;padding:12px 5px;color:var(--gold);font-weight:800}.summary{margin:9px 0 0}
+h2{font-size:19px;color:var(--gold);margin:0 0 14px}h2 .num{color:#aaa;margin-right:7px}
+label{display:block;margin:13px 0 6px;font-weight:550}input,select,textarea{width:100%;min-height:51px;border:1px solid #515151;border-radius:13px;background:var(--field);color:var(--txt);padding:12px 14px;font:inherit;outline:none}textarea{min-height:94px;resize:vertical}input::placeholder,textarea::placeholder{color:#858585}input[type=file]{padding:12px}.hint{font-size:13px;color:var(--muted);margin:6px 0}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{width:100%;padding:14px;border-radius:14px;border:1px solid #5b4d32;background:#252525;color:var(--gold);font:700 15px system-ui;cursor:pointer;margin-top:10px}.primary{background:linear-gradient(110deg,#edcf83,#d8b35d);color:#17130a;border-color:#f1d48c}.secondary{background:#242424}
+details{margin-top:15px;border-top:1px solid #454545;padding-top:12px}summary{color:var(--gold);font-weight:750;cursor:pointer}.checks{display:flex;align-items:flex-start;gap:9px;margin:10px 0;color:#ddd}.checks input{width:18px;min-height:18px;margin:3px 0 0;accent-color:var(--gold)}
+.previews{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.previews img{width:76px;height:76px;object-fit:contain;background:#111;border:1px solid #555;border-radius:10px;padding:4px}
+.output{white-space:pre-wrap;overflow-wrap:anywhere;background:#111;border:1px solid #444;border-radius:12px;padding:13px;font-size:13px;line-height:1.55}.outhead{color:var(--gold);font-weight:800;margin:17px 0 7px}.smallbtn{padding:10px}.muted{color:var(--muted)}.history-row{border-top:1px solid #444;padding:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}.history-row button{width:auto;margin:0;padding:8px 12px}.notice{font-size:13px;color:#d8c28e}.footer{text-align:center;color:#888;font-size:12px;padding:8px}
+@media(max-width:520px){.wrap{padding:10px}.hero,.card{padding:16px}.brand{font-size:26px}.grid2{grid-template-columns:1fr}}
+</style></head>
+<body><main class="wrap">
+<section class="hero">
+<div class="eyebrow">FG AI · AFFILIATE CONTENT SYSTEM</div>
+<div class="brand">FG AI Affiliate Studio <span class="version">PRO V3.0</span></div>
+<div class="stats"><div class="stat">3 TAHAP</div><div class="stat">PRODUCT LOCK</div><div class="stat">SEO + HASHTAG</div></div>
+<div class="summary">15 saat · 9:16 · Bahasa Melayu Malaysia</div>
+</section>
+
+<section class="card"><h2><span class="num">01 ·</span>Produk</h2>
+<label>Nama produk</label><input id="product" placeholder="Contoh: Midea Water Heater">
+<label>Gambar produk (rujukan sahaja)</label><input id="photos" type="file" accept="image/*" multiple><div class="previews" id="previews"></div>
+<p class="hint" id="photoNote">Pilih beberapa gambar: depan, sisi, label dan butiran produk jika ada.</p>
+<label>Ciri produk yang disahkan</label><textarea id="facts" placeholder="Fungsi, spesifikasi, manfaat, bahan, saiz..."></textarea>
+<p class="hint">Masukkan maklumat yang benar-benar diketahui. Jangan masukkan andaian. Gambar yang dimuat naik menjadi rujukan Product Identity Lock.</p>
+</section>
+
+<section class="card"><h2><span class="num">02 ·</span>Tetapan video</h2>
+<label>Platform</label><select id="platform"><option>TikTok Shop</option><option>Shopee Video</option><option>Instagram Reels</option><option>Facebook Reels</option><option>Semua platform</option></select>
+<label>Jenis content</label><select id="content"><option>Pakej 1:1:4</option><option>Video individu</option><option>UGC natural</option><option>Demo produk</option><option>Storytelling</option><option>Problem-solution</option><option>Unboxing</option></select>
+<div class="grid2"><div><label>Bilangan (mod individu)</label><select id="count"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div><div><label>Tempoh video</label><select id="duration"><option>15 saat</option><option>30 saat</option><option>45 saat</option><option>60 saat</option></select></div></div>
+<label>Angle</label><select id="angle"><option>Automatik</option><option>Problem-solution</option><option>Product demonstration</option><option>Objection handling</option><option>Comparison berasaskan fakta</option><option>Lifestyle / UGC</option><option>Feature highlight</option></select>
+<label>Formula CV</label><select id="formula"><option>Automatik</option><option>AIDA</option><option>PAS</option><option>BAB</option><option>Hook → Demo → CTA</option></select>
+<label>Dialog</label><select id="dialog"><option>Automatik</option><option>UGC natural</option><option>Review jujur</option><option>Demo penerangan</option><option>Soft sell</option><option>Hard sell beretika</option><option>Tanpa dialog</option></select>
+<label>Visual</label><select id="visual"><option>Lifestyle</option><option>Demo close-up</option><option>Studio produk</option><option>Unboxing</option><option>Cinematic</option><option>UGC handheld</option><option>Faceless</option></select>
+<label>Suara</label><select id="voice"><option>Wanita</option><option>Lelaki</option><option>Neutral</option><option>Tanpa voice-over</option></select>
+<label>Enjin video</label><select id="engine"><option>Universal</option><option>Nexa</option><option>Google Veo</option><option>Kling</option><option>Runway</option><option>Sora</option></select>
+<label>Bahasa arahan</label><select id="language"><option>English + dialog Melayu</option><option>Bahasa Melayu Malaysia</option><option>English</option></select>
+<details><summary>▸ Bukti jualan T.U.O (pilihan)</summary>
+<label>Testimoni / bukti pelanggan sebenar</label><textarea id="testimony" placeholder="Tampal testimoni yang benar-benar diterima dan dibenarkan. Jika tiada, biarkan kosong."></textarea>
+<label>Promosi / tawaran sebenar</label><textarea id="offer" placeholder="Contoh: diskaun 10% sehingga tarikh tertentu. Jika tiada, biarkan kosong."></textarea>
+<label>Urgency / stok / tarikh tamat yang disahkan</label><input id="urgency" placeholder="Contoh: stok tinggal 20 unit (mesti disahkan)">
+<p class="hint">Jika maklumat tiada, FG AI akan menyatakan TIADA MAKLUMAT dan tidak mencipta testimoni, diskaun, stok terhad atau tarikh tamat.</p>
+</details>
+<label>Kata kunci SEO tambahan (pilihan)</label><input id="keywords" placeholder="Contoh: pemanas air, rain shower">
+<button class="primary" id="generate">Jana 3 Tahap Prompt + Caption</button>
+<button class="secondary" id="master">Jana Master Prompt ChatGPT</button>
+<button class="secondary" id="openchat">Buka ChatGPT</button>
+<p class="hint">Mod ChatGPT: salin master prompt dan tampal bersama gambar produk dalam ChatGPT untuk analisis visual. Penjanaan offline tidak menjalankan pengecaman imej AI.</p>
+</section>
+
+<section class="card" id="results" hidden><h2><span class="num">03 ·</span>Hasil prompt anda</h2>
+<div class="outhead">TAHAP 1 · COMPACT</div><div class="output" id="compact"></div><button class="smallbtn" data-copy="compact">Salin Prompt Compact</button>
+<div class="outhead">TAHAP 2 · STANDARD</div><div class="output" id="standard"></div><button class="smallbtn" data-copy="standard">Salin Prompt Standard</button>
+<div class="outhead">TAHAP 3 · PREMIUM</div><div class="output" id="premium"></div><button class="smallbtn" data-copy="premium">Salin Prompt Premium</button>
+<div class="outhead">CAPTION + SEO + HASHTAG</div><div class="output" id="seo"></div><button class="smallbtn" data-copy="seo">Salin Caption + Hashtag</button>
+<button class="secondary" id="download">Eksport semua hasil (.txt)</button><p class="notice" id="status"></p>
+</section>
+
+<section class="card"><h2><span class="num">04 ·</span>Sejarah penggunaan</h2><p class="hint">Sejarah disimpan pada pelayar/peranti ini sahaja.</p><div id="history">Belum ada sejarah penggunaan.</div><button class="secondary" id="clearHistory">Padam sejarah</button></section>
+<div class="footer">FG AI · Smart Affiliate Video Studio</div></main>
+<script>
+const $=id=>document.getElementById(id),KEY='fgai_v3_history';let latest=null,selectedImages=[];
+function v(id){return $(id).value.trim()}
+$('photos').addEventListener('change',e=>{selectedImages=[...e.target.files].filter(f=>f.type.startsWith('image/')).slice(0,10);$('previews').innerHTML='';selectedImages.forEach(file=>{let img=document.createElement('img');img.src=URL.createObjectURL(file);img.alt='Pratonton gambar produk';$('previews').appendChild(img)});$('photoNote').textContent=selectedImages.length+' gambar dipilih. Maksimum 10 gambar.'});
+function createPrompts(){
+ const product=v('product')||'produk dalam gambar rujukan',facts=v('facts')||'Tiada ciri produk disahkan diberikan. Jangan reka spesifikasi atau manfaat.';
+ const testimonial=v('testimony')||'TIADA MAKLUMAT TESTIMONI. Jangan cipta testimoni, rating atau petikan pelanggan.';
+ const offer=v('offer')||'TIADA MAKLUMAT PROMOSI. Jangan cipta diskaun, harga promosi, hadiah atau tawaran.';
+ const urgency=v('urgency')||'TIADA MAKLUMAT URGENCY. Jangan dakwa stok terhad atau tarikh tamat.';
+ const platform=v('platform'),duration=v('duration'),angle=v('angle'),formula=v('formula'),dialog=v('dialog'),visual=v('visual'),voice=v('voice'),engine=v('engine'),language=v('language');
+ const lock='PRODUCT IDENTITY LOCK: Treat uploaded product reference images as the source of truth. Preserve exact product identity, silhouette, proportions, colour, logo, brand name, label, typography, packaging, material, texture and visible components. Do not redesign, substitute, add, remove or invent product details. Keep the same product consistent in every shot.';
+ const truth=`VERIFIED PRODUCT FACTS: ${facts}\nTESTIMONIAL: ${testimonial}\nPROMOTION: ${offer}\nURGENCY: ${urgency}`;
+ const cta=platform==='TikTok Shop'?'CTA: Invite viewers to check the product in TikTok Shop bag.':platform==='Shopee Video'?'CTA: Invite viewers to check the product link in Shopee.':'CTA: Invite viewers to check the product link on the selected platform.';
+ const settings=`PLATFORM: ${platform}\nCONTENT: ${v('content')} | COUNT: ${v('count')}\nDURATION: ${duration} | FORMAT: Vertical 9:16\nANGLE: ${angle} | CV FORMULA: ${formula}\nDIALOGUE: ${dialog} | VISUAL: ${visual} | VOICE: ${voice}\nVIDEO ENGINE: ${engine} | INSTRUCTION LANGUAGE: ${language}`;
+ const compact=`Create a ${duration} vertical 9:16 affiliate video for ${product}. Use only verified facts: ${facts} ${lock} Show a clear product shot, one supported benefit and a truthful CTA. No invented testimonial, offer, discount or scarcity.`;
+ const standard=`FG AI · STANDARD VIDEO PROMPT\n${settings}\nPRODUCT: ${product}\n${truth}\n${lock}\nSCENE FLOW: 0–3s relatable hook; next show product clearly; demonstrate one verified feature; close with a clear honest CTA. Fit the sequence to the selected duration.\nDIALOGUE: Use natural ${language} delivery. Do not claim personal use or customer results unless supported by supplied evidence.\nVISUAL QUALITY: Clear product focus, stable camera, legible packaging, realistic movement and consistent lighting.\nNEGATIVE: wrong product, altered logo, changed label, wrong colour, invented feature, extra or missing parts, fake review, fake discount, false scarcity, morphing, flicker.\n${cta}`;
+ const premium=`FG AI · PREMIUM MASTER VIDEO PROMPT\n${settings}\nPRODUCT IDENTITY: ${product}\n${truth}\n${lock}\nCREATIVE STRATEGY: Build an attention-grabbing but truthful affiliate video for impulse consideration. Start with a relatable need or curiosity, show the real product, demonstrate only supported features, address one likely buyer question, then provide a clear CTA.\nSCENE 1 — HOOK: Immediate visual or spoken hook. Do not exaggerate results.\nSCENE 2 — PRODUCT REVEAL: Show the exact supplied product. Keep brand, shape, colour, packaging and labels unchanged.\nSCENE 3 — DEMONSTRATION: Show a plausible use or close-up of verified features only. Do not fabricate performance.\nSCENE 4 — VALUE + CTA: Summarise the verified value and invite the viewer to check the product.\nAUDIO: ${dialog==='Tanpa dialog'?'No spoken dialogue.':'Clear natural spoken dialogue with accurate Malay pronunciation.'} Voice: ${voice}.\nCAMERA: Vertical 9:16, crisp close-ups, realistic hand movement, natural lighting, smooth transitions, no distracting overlays.\nSTRICT NEGATIVE: product identity drift, brand substitution, altered logo, changed packaging, wrong colour, invented accessories, missing components, distorted text, fake testimonial, unsupported claims, fake urgency, false discount, morphing, flicker, low-resolution product.\n${cta}`;
+ const words=[product,...v('keywords').split(',').map(s=>s.trim()).filter(Boolean)];
+ const hashtags=[...new Set(words.map(s=>'#'+s.toLowerCase().replace(/[^a-z0-9]/g,'' )).filter(s=>s.length>1)),'#AffiliateMalaysia','#VideoJualan',platform==='TikTok Shop'?'#TikTokShopMalaysia':platform==='Shopee Video'?'#ShopeeVideoMalaysia':'#ReelsMalaysia'].slice(0,10);
+ const seo=`${product} — Kenali ciri dan maklumat produk sebelum membuat pilihan.\n${facts}\n${cta}\n\nKata kunci: ${words.join(', ')}\nHashtag: ${hashtags.join(' ')}`;
+ latest={product,compact,standard,premium,seo,date:new Date().toLocaleString('ms-MY')};
+ ['compact','standard','premium','seo'].forEach(id=>$(id).textContent=latest[id]);
+ $('results').hidden=false;$('status').textContent='Siap dijana. Semak semua fakta sebelum digunakan.';
+ let h=readHistory();h.unshift(latest);localStorage.setItem(KEY,JSON.stringify(h.slice(0,30)));renderHistory();$('results').scrollIntoView({behavior:'smooth'});
+}
+function readHistory(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function renderHistory(){let h=readHistory();$('history').innerHTML='';if(!h.length){$('history').textContent='Belum ada sejarah penggunaan.';return}h.forEach((item,i)=>{let row=document.createElement('div');row.className='history-row';let info=document.createElement('span');let b=document.createElement('b');b.textContent=item.product;let small=document.createElement('small');small.className='muted';small.textContent=item.date;info.append(b,document.createElement('br'),small);let btn=document.createElement('button');btn.textContent='Buka';btn.onclick=()=>{latest=readHistory()[i];['compact','standard','premium','seo'].forEach(id=>$(id).textContent=latest[id]);$('results').hidden=false;$('results').scrollIntoView({behavior:'smooth'})};row.append(info,btn);$('history').append(row)})}
+async function copyText(text){try{await navigator.clipboard.writeText(text);$('status').textContent='Berjaya disalin.'}catch(e){$('status').textContent='Salin secara manual: pilih teks dalam kotak hasil.'}}
+$('generate').onclick=createPrompts;
+$('master').onclick=()=>{createPrompts();let master=`Sila analisis gambar produk yang saya lampirkan. Kenal pasti hanya ciri yang jelas kelihatan. Jangan meneka nama model, spesifikasi atau manfaat. Hasilkan prompt video dan caption berdasarkan arahan berikut:\n\n${latest.premium}\n\nSertakan hashtag yang relevan. Pastikan testimoni, promosi dan urgency hanya digunakan jika bukti sebenar dibekalkan.`;copyText(master)};
+$('openchat').onclick=()=>window.open('https://chatgpt.com/','_blank');
+document.querySelectorAll('[data-copy]').forEach(btn=>btn.onclick=()=>copyText($(btn.dataset.copy).textContent));
+$('download').onclick=()=>{if(!latest)return;let text=`FG AI PROMPT EXPORT\n\nTAHAP 1 COMPACT\n${latest.compact}\n\nTAHAP 2 STANDARD\n${latest.standard}\n\nTAHAP 3 PREMIUM\n${latest.premium}\n\nCAPTION SEO HASHTAG\n${latest.seo}`;let a=document.createElement('a'),url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.href=url;a.download='FG-AI-Prompt-'+Date.now()+'.txt';a.click();URL.revokeObjectURL(url)};
+$('clearHistory').onclick=()=>{if(confirm('Padam semua sejarah penggunaan pada peranti ini?')){localStorage.removeItem(KEY);renderHistory()}};
+renderHistory();
+</script></body></html>
